@@ -80,28 +80,13 @@ function get_stats_essais($lienbd) {
 //  - statut 0 (En attente) → la demande n'est pas traitée, on ne touche à rien.
 // Oublier le statut 2 laissait la voiture bloquée pour toujours quand un
 // essai déjà confirmé était finalement refusé.
+// Change le statut et le commentaire d'une demande.
+// La procédure stockée maj_statut_essai met aussi à jour voiture.disponible.
 function maj_statut_essai($lienbd, $id, $statut, $commentaire) {
-    $sql = "UPDATE demandeessai SET statut = ?, commentaire = ? WHERE id_demande = ?";
-    $stmt = mysqli_prepare($lienbd, $sql);
-    mysqli_stmt_bind_param($stmt, "isi", $statut, $commentaire, $id);
+    $stmt = mysqli_prepare($lienbd, "CALL maj_statut_essai(?, ?, ?)");
+    mysqli_stmt_bind_param($stmt, "iss", $id, $statut, $commentaire);
     mysqli_stmt_execute($stmt);
-
-    if ($statut == 1 || $statut == 2 || $statut == 3) {
-        $sql = "SELECT id_voiture FROM demandeessai WHERE id_demande = ?";
-        $stmt = mysqli_prepare($lienbd, $sql);
-        mysqli_stmt_bind_param($stmt, "i", $id);
-        mysqli_stmt_execute($stmt);
-        $demande = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
-
-        if ($demande) {
-            // Seul le statut 1 bloque la voiture ; 2 et 3 la libèrent.
-            $disponible = ($statut == 1) ? 0 : 1;
-            $sql = "UPDATE voiture SET disponible = ? WHERE id_voiture = ?";
-            $stmt = mysqli_prepare($lienbd, $sql);
-            mysqli_stmt_bind_param($stmt, "ii", $disponible, $demande['id_voiture']);
-            mysqli_stmt_execute($stmt);
-        }
-    }
+    mysqli_stmt_close($stmt);
 }
 
 // Supprime une demande d'essai.
