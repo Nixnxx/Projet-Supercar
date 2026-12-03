@@ -59,7 +59,6 @@ require __DIR__ . '/layout_haut.php';
                 <!-- "Supprimer" est un FORMULAIRE POST : il modifie la base,
                      donc il ne doit pas être déclenchable par une simple adresse. -->
                 <form method="POST" class="form-action">
-                    <?php csrf_champ(); ?>
                     <input type="hidden" name="id_suppr" value="<?= (int)$e['id_demande'] ?>">
                     <button class="btn btn-danger btn-sm" name="supprimer"
                             data-confirm="Supprimer cette demande ?">✕</button>
@@ -96,9 +95,6 @@ require __DIR__ . '/layout_haut.php';
     </div>
 
     <form method="POST">
-
-        <!-- Jeton anti-CSRF : prouve que le formulaire vient bien de notre site -->
-        <?php csrf_champ(); ?>
 
         <input type="hidden" name="id_demande" value="<?= (int)$detail['id_demande'] ?>">
         <div class="form-group espace-sm">

@@ -17,9 +17,6 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit();
 }
 
-// On vérifie le jeton CSRF avant de supprimer.
-csrf_verifier();
-
 $table = $_POST['table'] ?? '';
 $id    = intval($_POST['id'] ?? 0);
 

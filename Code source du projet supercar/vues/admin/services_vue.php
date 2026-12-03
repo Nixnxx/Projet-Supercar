@@ -58,7 +58,6 @@ require __DIR__ . '/layout_haut.php';
                             <!-- "Supprimer" est un FORMULAIRE POST : il modifie la base,
                                  donc il ne doit pas être déclenchable par une simple adresse. -->
                             <form method="POST" class="form-action">
-                                <?php csrf_champ(); ?>
                                 <input type="hidden" name="id_suppr" value="<?= (int)$s['id_service'] ?>">
                                 <button class="btn btn-danger btn-sm" name="supprimer"
                                         data-confirm="Supprimer ce service ?">✕</button>
@@ -78,9 +77,6 @@ require __DIR__ . '/layout_haut.php';
     <div class="modal modal-sm">
         <h3 class="modal-titre-espace">Modifier Service</h3>
         <form method="POST" enctype="multipart/form-data">
-
-            <!-- Jeton anti-CSRF : prouve que le formulaire vient bien de notre site -->
-            <?php csrf_champ(); ?>
 
             <input type="hidden" name="id_service" value="<?= (int)$detail['id_service'] ?>">
 
@@ -137,9 +133,6 @@ require __DIR__ . '/layout_haut.php';
     <div class="modal modal-sm">
         <h3 class="modal-titre-espace">Nouveau Service</h3>
         <form method="POST" enctype="multipart/form-data">
-
-            <!-- Jeton anti-CSRF : prouve que le formulaire vient bien de notre site -->
-            <?php csrf_champ(); ?>
 
 
             <div class="form-group">

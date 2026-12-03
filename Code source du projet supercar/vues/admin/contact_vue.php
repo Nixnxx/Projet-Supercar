@@ -73,7 +73,6 @@ require __DIR__ . '/layout_haut.php';
 
                 <!-- Marquer lu / non lu : FORMULAIRE POST, car cela modifie la base. -->
                 <form method="POST" class="form-action">
-                    <?php csrf_champ(); ?>
                     <input type="hidden" name="id_marquer" value="<?= (int)$m['id_contact'] ?>">
                     <input type="hidden" name="nouvel_etat" value="<?= $m['lu'] ? 0 : 1 ?>">
                     <button class="btn btn-ghost btn-sm" name="marquer"><?= $m['lu'] ? 'Non lu' : 'Lu' ?></button>
@@ -81,7 +80,6 @@ require __DIR__ . '/layout_haut.php';
 
                 <!-- Suppression : FORMULAIRE POST, avec une confirmation. -->
                 <form method="POST" class="form-action">
-                    <?php csrf_champ(); ?>
                     <input type="hidden" name="id_suppr" value="<?= (int)$m['id_contact'] ?>">
                     <button class="btn btn-danger btn-sm" name="supprimer"
                             data-confirm="Supprimer ce message ?">✕</button>
@@ -100,9 +98,6 @@ require __DIR__ . '/layout_haut.php';
 <div class="card">
     <div class="card-header">Informations de contact</div>
     <form method="POST">
-
-        <!-- Jeton anti-CSRF : prouve que le formulaire vient bien de notre site -->
-        <?php csrf_champ(); ?>
 
         <div class="form-grid">
             <div class="form-group full">

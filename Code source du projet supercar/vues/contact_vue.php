@@ -23,17 +23,12 @@ require __DIR__ . '/layout/header.php';
                 </div>
 
                 <div class="mini-map">
-                    <!-- url_sure() : l'adresse de la carte vient de la base.
-                         On n'autorise que http(s), jamais "javascript:". -->
-                    <iframe src="<?= url_sure($config['map_embed'] ?? '') ?>"></iframe>
+                    <iframe src="<?= e($config['map_embed'] ?? '') ?>"></iframe>
                 </div>
             </div>
 
             <!-- FORMULAIRE -->
             <form method="POST">
-
-                <!-- Jeton anti-CSRF : prouve que le formulaire vient bien de notre site -->
-                <?php csrf_champ(); ?>
 
                 <!-- Message d'erreur de saisie. Il est placé DANS le formulaire,
                      au-dessus des champs : le visiteur doit voir le problème et

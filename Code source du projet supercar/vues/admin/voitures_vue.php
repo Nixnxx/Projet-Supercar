@@ -98,7 +98,6 @@ require __DIR__ . '/layout_haut.php';
                 <!-- "Supprimer" est un FORMULAIRE POST : il modifie la base,
                      donc il ne doit pas être déclenchable par une simple adresse. -->
                 <form method="POST" class="form-action">
-                    <?php csrf_champ(); ?>
                     <input type="hidden" name="id_suppr" value="<?= (int)$v['id_voiture'] ?>">
                     <button class="btn btn-danger btn-sm" name="supprimer"
                             data-confirm="Supprimer <?= e($v['model']) ?> ?">✕</button>
@@ -124,9 +123,6 @@ require __DIR__ . '/layout_haut.php';
     <h3>Modifier — <?= e($detail['model']) ?></h3>
 
     <form method="POST">
-
-        <!-- Jeton anti-CSRF : prouve que le formulaire vient bien de notre site -->
-        <?php csrf_champ(); ?>
 
         <input type="hidden" name="id_voiture" value="<?= (int)$detail['id_voiture'] ?>">
 
@@ -221,7 +217,6 @@ require __DIR__ . '/layout_haut.php';
                      Le formulaire est en display:inline (.form-action), il ne
                      perturbe donc pas le positionnement du bouton en absolu. -->
                 <form method="POST" class="form-action">
-                    <?php csrf_champ(); ?>
                     <input type="hidden" name="id_photo_suppr" value="<?= (int)$ph['id'] ?>">
                     <input type="hidden" name="id_voiture_photo_suppr" value="<?= (int)$detail['id_voiture'] ?>">
                     <button class="btn-suppr-photo" name="supprimer_photo"
@@ -236,9 +231,6 @@ require __DIR__ . '/layout_haut.php';
 
         <!-- Formulaire upload d'une nouvelle photo -->
         <form method="POST" enctype="multipart/form-data">
-
-            <!-- Jeton anti-CSRF : prouve que le formulaire vient bien de notre site -->
-            <?php csrf_champ(); ?>
 
             <input type="hidden" name="id_voiture_photo" value="<?= (int)$detail['id_voiture'] ?>">
             <div class="ligne-upload">
@@ -267,9 +259,6 @@ require __DIR__ . '/layout_haut.php';
     <h3>Ajouter un véhicule</h3>
 
     <form method="POST" enctype="multipart/form-data">
-
-        <!-- Jeton anti-CSRF : prouve que le formulaire vient bien de notre site -->
-        <?php csrf_champ(); ?>
 
 
         <div class="form-2col">

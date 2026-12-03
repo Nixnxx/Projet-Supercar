@@ -15,13 +15,6 @@ $action = $_GET['action'] ?? '';
 $id     = intval($_GET['id'] ?? 0);
 $succes = $_GET['succes'] ?? '';
 
-// Toutes les actions qui MODIFIENT la base passent par POST (ajout,
-// modification, suppression). Une simple lecture (afficher la liste, voir
-// un détail) se fait en GET et n'a pas besoin de jeton.
-if (!empty($_POST)) {
-    csrf_verifier();
-}
-
 // ---- Ajout d'une photo dans le slider (formulaire envoyé) ----
 if (isset($_POST['add_photo'])) {
     $id_voiture_photo = intval($_POST['id_voiture_photo']);

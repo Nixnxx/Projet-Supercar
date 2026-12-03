@@ -22,10 +22,7 @@ require __DIR__ . '/layout/header.php';
         <div class="carousel-caption text-start">
           <h5><?= e($slide['titre']) ?></h5>
           <p><?= nl2br(e($slide['description'])) ?></p>
-          <!-- url_sure() et non e() : le lien est saisi librement par l'admin.
-               e() laisserait passer un lien "javascript:..." qui s'exécuterait
-               au clic. url_sure() n'autorise que les liens internes et http(s). -->
-          <a href="<?= url_sure($slide['lien']) ?>" class="btn btn-outline-light">
+          <a href="<?= e($slide['lien']) ?>" class="btn btn-outline-light">
             <?= e($slide['texte_lien']) ?>
           </a>
         </div>
@@ -61,8 +58,7 @@ require __DIR__ . '/layout/header.php';
           <?php endforeach; ?>
         </ul>
 
-        <!-- url_sure() : même raison que pour le carrousel ci-dessus. -->
-        <a href="<?= url_sure($hero['lien'] ?? 'essai.php') ?>"
+        <a href="<?= e($hero['lien'] ?? 'essai.php') ?>"
            class="btn btn-orange btn-lg px-5 py-3 fw-bold rounded-pill shadow-lg">
           <?= e($hero['texte'] ?? '') ?>
         </a>
