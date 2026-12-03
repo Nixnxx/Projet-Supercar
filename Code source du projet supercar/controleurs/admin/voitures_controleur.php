@@ -10,6 +10,7 @@ require_once __DIR__ . '/../../includes/garde_admin.php';
 require_once __DIR__ . '/menu_controleur.php';   // compteurs des pastilles du menu
 require_once __DIR__ . '/../../modeles/voiture_modele.php';        // lecture partagée (get_voiture)
 require_once __DIR__ . '/../../modeles/admin/voiture_modele.php';
+require_once __DIR__ . '/../../modeles/admin/audit_modele.php';   // journal d'audit
 
 $action = $_GET['action'] ?? '';
 $id     = intval($_GET['id'] ?? 0);
@@ -77,6 +78,9 @@ if (isset($_POST['add_voiture'])) {
     // La 1re photo devient l'image principale.
     $image  = $photos[0] ?? '';
     $new_id = ajouter_voiture($lienbd, $model, $annee, $km, $carburant, $prix, $specs, $image, $id_marque, $transmission);
+
+    // Le trigger vient de créer la ligne d'audit : on y ajoute l'admin connecté.
+    renseigner_admin_audit($lienbd, $_SESSION['id_login'], $new_id);
 
     // Les autres photos vont dans le slider.
     foreach ($photos as $ordre => $chemin) {

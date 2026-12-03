@@ -66,8 +66,7 @@ if (isset($_POST['reserver'])) {
 
             // Message pré-rempli. rawurlencode() rend le texte utilisable dans
             // une URL (il encode les espaces, accents, etc.).
-            $texte = "Bonjour SuperCar, je souhaite reserver un essai pour la "
-                . $modele . " le " . $date . ".";
+            $texte = "Bonjour je voudrais me renseigner sur ";
             $lien_whatsapp = "https://wa.me/" . WHATSAPP_NUMERO
                 . "?text=" . rawurlencode($texte);
 

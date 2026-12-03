@@ -23,7 +23,7 @@ require __DIR__ . '/layout/header.php';
            Un bouton manuel est proposé au cas où le navigateur bloque
            l'ouverture automatique (blocage des pop-ups). -->
       <div class="essai-whatsapp" id="zone-whatsapp" data-lien="<?= e($lien_whatsapp) ?>">
-        <p>Vous allez être redirigé vers WhatsApp pour finaliser votre demande avec le concessionnaire.</p>
+        <p>Vous pouvez nous contacter sur WhatsApp directement pour d'autres Informations.</p>
         <a href="<?= e($lien_whatsapp) ?>" target="_blank" rel="noopener" class="btn-whatsapp-essai">
           <i class="bi bi-whatsapp"></i> Continuer sur WhatsApp
         </a>
