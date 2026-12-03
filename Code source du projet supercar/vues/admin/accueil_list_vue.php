@@ -11,14 +11,10 @@ require __DIR__ . '/layout_haut.php';
 // Petit utilitaire local : affiche un bouton "supprimer".
 // $cle = carousel | hero_image | point | stat ; $id = identifiant.
 //
-// POURQUOI UN FORMULAIRE ET NON UN LIEN :
-// une adresse (lien) peut être appelée par une simple balise <img> placée
-// sur un site pirate. Le navigateur de l'admin la chargerait avec son
-// cookie de session, et l'élément serait supprimé à son insu.
-// Un formulaire POST ne peut pas être déclenché de cette façon.
+// On utilise un formulaire POST (et non un lien) : une suppression
+// modifie la base, elle ne doit pas être déclenchée par une simple adresse.
 function bouton_suppr($cle, $id, $confirmation) {
     echo '<form method="POST" action="accueil_supp.php" class="form-action">';
-    csrf_champ();
     echo '<input type="hidden" name="table" value="' . e($cle) . '">';
     echo '<input type="hidden" name="id" value="' . (int)$id . '">';
     echo '<button class="btn btn-danger btn-sm" name="supprimer"';

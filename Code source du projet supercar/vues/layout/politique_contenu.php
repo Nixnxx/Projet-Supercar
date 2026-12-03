@@ -59,7 +59,6 @@
   <li>Créer et gérer les comptes utilisateurs</li>
   <li>Traiter les demandes d'essai et organiser les rendez-vous</li>
   <li>Répondre aux messages envoyés par le formulaire de contact</li>
-  <li>Protéger les comptes contre les tentatives de connexion répétées</li>
 </ul>
 <p class="mb-4">
   Les données ne font l'objet d'aucune revente, d'aucune publicité et d'aucun profilage.
@@ -75,10 +74,6 @@
   <li><strong>Vos informations ne sont visibles que par vous.</strong> Votre espace
       personnel n'est accessible qu'une fois connecté, et le site vérifie à chaque page
       que les données affichées sont bien les vôtres.</li>
-  <li><strong>Votre compte se bloque quelques minutes</strong> après plusieurs mots de
-      passe erronés, pour empêcher quelqu'un d'essayer des mots de passe à la chaîne.</li>
-  <li><strong>Les formulaires ne peuvent pas être utilisés depuis un autre site</strong>
-      à votre insu : chaque envoi est vérifié pour s'assurer qu'il vient bien de vous.</li>
   <li><strong>La gestion du site est réservée aux administrateurs</strong>, et les
       fichiers internes ne sont pas consultables depuis Internet.</li>
 </ul>

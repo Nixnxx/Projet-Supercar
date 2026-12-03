@@ -93,12 +93,12 @@ require __DIR__ . '/layout_haut.php';
         <?php else: ?>
         <?php foreach ($derniers_essais as $e): ?>
         <div class="list-item">
-            <div class="list-dot <?= $e['statut'] == 0 ? 'dot-on' : '' ?>"></div>
+            <div class="list-dot <?= $e['statut'] === 'en_attente' ? 'dot-on' : '' ?>"></div>
             <div class="list-body">
                 <div class="list-title"><?= e($e['nom'].' '.$e['prenom']) ?> <span class="list-meta"><?= e($e['model']) ?></span></div>
                 <div class="list-preview">
                     <?php
-                    $statuts = ['0'=>'En attente','1'=>'Confirmé','2'=>'Refusé'];
+                    $statuts = ['en_attente'=>'En attente','confirme'=>'Confirmé','refuse'=>'Refusé','termine'=>'Terminé'];
                     echo $e['date_essai_proposee'] ? date('d/m/Y', strtotime($e['date_essai_proposee'])) : '—';
                     echo ' · ';
                     echo $statuts[$e['statut']] ?? '—';

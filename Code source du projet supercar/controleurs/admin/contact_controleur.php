@@ -16,13 +16,6 @@ $id     = intval($_GET['id'] ?? 0);
 $tab    = $_GET['tab'] ?? 'messages';
 $succes = $_GET['succes'] ?? '';
 
-// Toutes les actions qui MODIFIENT la base passent par POST (configuration,
-// marquage lu/non lu, suppression). Une simple lecture (afficher la liste,
-// voir un message) se fait en GET et n'a pas besoin de jeton.
-if (!empty($_POST)) {
-    csrf_verifier();
-}
-
 // ---- Enregistrement de la configuration (formulaire envoyé) ----
 if (isset($_POST['save_config'])) {
     $adr = trim($_POST['adresse']);

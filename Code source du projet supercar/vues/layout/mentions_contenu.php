@@ -87,9 +87,6 @@
 <ul class="mb-4">
   <li>Une authentification par identifiant et mot de passe haché</li>
   <li>Un contrôle du rôle effectué à chaque page, avant tout traitement</li>
-  <li>Des sessions PHP configurées avec les options <code>httponly</code> et <code>samesite</code></li>
-  <li>Un jeton anti-CSRF sur chaque formulaire modifiant des données</li>
-  <li>Un blocage temporaire après plusieurs tentatives de connexion échouées</li>
   <li>Des requêtes préparées sur tous les accès à la base de données</li>
 </ul>
 

@@ -17,19 +17,8 @@ if (est_connecte()) {
 // ---- Traitement du formulaire de connexion ----
 if (isset($_POST['utilisateur'], $_POST['motdepasse'])) {
 
-    // On vérifie le jeton CSRF avant tout traitement.
-    csrf_verifier();
-
     $utilisateur = trim($_POST['utilisateur']);
     $password    = $_POST['motdepasse'];
-
-    // Trop d'échecs récents SUR CE COMPTE : on refuse sans même regarder
-    // le mot de passe. Le compteur est en base (voir modeles/auth_modele.php),
-    // donc attaché au compte et non au navigateur de qui essaie.
-    if (connexion_bloquee_client($lienbd, $utilisateur)) {
-        header('Location: connexion.php?erreur=4');
-        exit();
-    }
 
     if ($utilisateur === '' || $password === '') {
         header('Location: connexion.php?erreur=2');
@@ -45,15 +34,6 @@ if (isset($_POST['utilisateur'], $_POST['motdepasse'])) {
     $user = trouver_client_par_email($lienbd, $utilisateur);
 
     if ($user !== null && password_verify($password, $user['mot_de_passe'])) {
-
-        // On change l'identifiant de session au moment où l'on gagne des
-        // droits. Protection contre la FIXATION DE SESSION : si un pirate
-        // avait imposé son identifiant de session à la victime, celui-ci
-        // devient inutilisable. Le "true" supprime l'ancienne session.
-        session_regenerate_id(true);
-
-        // Connexion réussie : on remet le compteur d'échecs à zéro.
-        reussite_connexion_client($lienbd, $utilisateur);
 
         // On retient le client dans la session.
         $_SESSION['connecte']        = 1;
@@ -83,9 +63,7 @@ if (isset($_POST['utilisateur'], $_POST['motdepasse'])) {
         exit();
     }
 
-    // Identifiants incorrects : on compte l'échec.
-    echec_connexion_client($lienbd, $utilisateur);
-
+    // Identifiants incorrects.
     header('Location: connexion.php?erreur=1');
     exit();
 }
@@ -97,7 +75,6 @@ if (isset($_GET['erreur'])) {
         case 1: $erreur_msg = "Identifiant ou mot de passe incorrect."; break;
         case 2: $erreur_msg = "Veuillez remplir tous les champs."; break;
         case 3: $erreur_msg = "Vous devez accepter la politique de confidentialité."; break;
-        case 4: $erreur_msg = "Trop de tentatives. Veuillez patienter 5 minutes."; break;
     }
 }
 

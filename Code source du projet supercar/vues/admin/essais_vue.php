@@ -18,11 +18,11 @@ require __DIR__ . '/layout_haut.php';
 
 <!-- FILTRES -->
 <div class="filtres">
-    <a href="admin_essais.php" class="btn <?= $filtre<0?'btn-primary':'btn-ghost' ?>">Tout</a>
-    <a href="?filtre=0" class="btn <?= $filtre===0?'btn-primary':'btn-ghost' ?>">En attente</a>
-    <a href="?filtre=1" class="btn <?= $filtre===1?'btn-primary':'btn-ghost' ?>">Confirmés</a>
-    <a href="?filtre=2" class="btn <?= $filtre===2?'btn-primary':'btn-ghost' ?>">Refusés</a>
-    <a href="?filtre=3" class="btn <?= $filtre===3?'btn-primary':'btn-ghost' ?>">Terminés</a>
+    <a href="admin_essais.php" class="btn <?= $filtre===''?'btn-primary':'btn-ghost' ?>">Tout</a>
+    <a href="?filtre=en_attente" class="btn <?= $filtre==='en_attente'?'btn-primary':'btn-ghost' ?>">En attente</a>
+    <a href="?filtre=confirme" class="btn <?= $filtre==='confirme'?'btn-primary':'btn-ghost' ?>">Confirmés</a>
+    <a href="?filtre=refuse" class="btn <?= $filtre==='refuse'?'btn-primary':'btn-ghost' ?>">Refusés</a>
+    <a href="?filtre=termine" class="btn <?= $filtre==='termine'?'btn-primary':'btn-ghost' ?>">Terminés</a>
 </div>
 
 <div class="table-wrap">
@@ -59,7 +59,6 @@ require __DIR__ . '/layout_haut.php';
                 <!-- "Supprimer" est un FORMULAIRE POST : il modifie la base,
                      donc il ne doit pas être déclenchable par une simple adresse. -->
                 <form method="POST" class="form-action">
-                    <?php csrf_champ(); ?>
                     <input type="hidden" name="id_suppr" value="<?= (int)$e['id_demande'] ?>">
                     <button class="btn btn-danger btn-sm" name="supprimer"
                             data-confirm="Supprimer cette demande ?">✕</button>
@@ -97,17 +96,14 @@ require __DIR__ . '/layout_haut.php';
 
     <form method="POST">
 
-        <!-- Jeton anti-CSRF : prouve que le formulaire vient bien de notre site -->
-        <?php csrf_champ(); ?>
-
         <input type="hidden" name="id_demande" value="<?= (int)$detail['id_demande'] ?>">
         <div class="form-group espace-sm">
             <label class="form-label">Statut</label>
             <select class="form-select" name="statut">
-                <option value="0" <?= $detail['statut']==0?'selected':'' ?>>En attente</option>
-                <option value="1" <?= $detail['statut']==1?'selected':'' ?>>Confirmé</option>
-                <option value="2" <?= $detail['statut']==2?'selected':'' ?>>Refusé</option>
-                <option value="3" <?= $detail['statut']==3?'selected':'' ?>>Terminé</option>
+                <option value="en_attente" <?= $detail['statut']==='en_attente'?'selected':'' ?>>En attente</option>
+                <option value="confirme" <?= $detail['statut']==='confirme'?'selected':'' ?>>Confirmé</option>
+                <option value="refuse" <?= $detail['statut']==='refuse'?'selected':'' ?>>Refusé</option>
+                <option value="termine" <?= $detail['statut']==='termine'?'selected':'' ?>>Terminé</option>
             </select>
         </div>
         <div class="form-group">

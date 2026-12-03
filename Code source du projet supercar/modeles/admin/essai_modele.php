@@ -77,27 +77,37 @@ function maj_statut_essai($lienbd, $id, $statut, $commentaire) {
 }
 
 // Supprime une demande d'essai.
-// Si elle était "Confirmée" ('confirme'), la voiture redevient disponible
-// avant la suppression (sinon elle resterait bloquée indéfiniment).
+// Une fois la demande supprimée, la voiture redevient disponible s'il ne
+// reste plus AUCUN essai confirmé pour elle (sinon elle resterait bloquée
+// indéfiniment). On se base sur ce qui reste en base, pas sur le statut de
+// la demande supprimée.
 function supprimer_essai($lienbd, $id) {
-    $sql = "SELECT statut, id_voiture FROM demandeessai WHERE id_demande = ?";
+    // On note la voiture concernée AVANT de supprimer la demande.
+    $sql = "SELECT id_voiture FROM demandeessai WHERE id_demande = ?";
     $stmt = mysqli_prepare($lienbd, $sql);
     mysqli_stmt_bind_param($stmt, "i", $id);
     mysqli_stmt_execute($stmt);
     $demande = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
 
-    if ($demande && $demande['statut'] === 'confirme') {
-        // On ne libère pas si un AUTRE essai confirmé existe pour cette voiture
-        $sql = "UPDATE voiture SET disponible = 1 WHERE id_voiture = ?
-                AND id_voiture NOT IN (SELECT id_voiture FROM demandeessai
-                                       WHERE statut = 'confirme' AND id_demande <> ?)";
-        $stmt = mysqli_prepare($lienbd, $sql);
-        mysqli_stmt_bind_param($stmt, "ii", $demande['id_voiture'], $id);
-        mysqli_stmt_execute($stmt);
-    }
-
     $sql = "DELETE FROM demandeessai WHERE id_demande = ?";
     $stmt = mysqli_prepare($lienbd, $sql);
     mysqli_stmt_bind_param($stmt, "i", $id);
     mysqli_stmt_execute($stmt);
+
+    if ($demande) {
+        // Combien d'essais confirmés reste-t-il pour cette voiture ?
+        $sql = "SELECT COUNT(*) AS nb FROM demandeessai WHERE id_voiture = ? AND statut = 'confirme'";
+        $stmt = mysqli_prepare($lienbd, $sql);
+        mysqli_stmt_bind_param($stmt, "i", $demande['id_voiture']);
+        mysqli_stmt_execute($stmt);
+        $ligne = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
+
+        // Aucun : la voiture est de nouveau disponible.
+        if ((int) $ligne['nb'] === 0) {
+            $sql = "UPDATE voiture SET disponible = 1 WHERE id_voiture = ?";
+            $stmt = mysqli_prepare($lienbd, $sql);
+            mysqli_stmt_bind_param($stmt, "i", $demande['id_voiture']);
+            mysqli_stmt_execute($stmt);
+        }
+    }
 }

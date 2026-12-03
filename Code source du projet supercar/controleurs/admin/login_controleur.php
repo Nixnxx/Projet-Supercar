@@ -19,19 +19,8 @@ if (est_admin()) {
 // ---- Traitement du formulaire ----
 if (isset($_POST['utilisateur'], $_POST['motdepasse'])) {
 
-    // On vérifie le jeton CSRF avant tout traitement.
-    csrf_verifier();
-
     $admin = trim($_POST['utilisateur']);
     $password = $_POST['motdepasse'];
-
-    // Trop d'échecs récents SUR CE COMPTE : on refuse sans même regarder
-    // le mot de passe. Le compteur est en base (voir auth_modele.php),
-    // donc attaché au compte et non au navigateur de qui essaie.
-    if (connexion_bloquee_admin($lienbd, $admin)) {
-        header('Location: login.php?erreur=3');
-        exit();
-    }
 
     if ($admin === '' || $password === '') {
         header('Location: login.php?erreur=2');
@@ -43,15 +32,6 @@ if (isset($_POST['utilisateur'], $_POST['motdepasse'])) {
 
     if ($user !== null && password_verify($password, $user['mot_de_passe'])) {
 
-        // On change l'identifiant de session au moment où l'on gagne des
-        // droits. Protection contre la FIXATION DE SESSION : si un pirate
-        // avait imposé son identifiant de session à la victime, celui-ci
-        // devient inutilisable. Le "true" supprime l'ancienne session.
-        session_regenerate_id(true);
-
-        // Connexion réussie : on remet le compteur d'échecs à zéro.
-        reussite_connexion_admin($lienbd, $admin);
-
         $_SESSION['admin_connecte'] = true;
         $_SESSION['niveau'] = 'admin';
         $_SESSION['id_login'] = $user['id_login'];
@@ -59,9 +39,7 @@ if (isset($_POST['utilisateur'], $_POST['motdepasse'])) {
         exit();
     }
 
-    // Mot de passe incorrect : on compte l'échec.
-    echec_connexion_admin($lienbd, $admin);
-
+    // Mot de passe incorrect.
     header('Location: login.php?erreur=1');
     exit();
 }
@@ -73,8 +51,6 @@ if (isset($_GET['erreur'])) {
         $erreur_msg = "Identifiant ou mot de passe incorrect.";
     elseif ($_GET['erreur'] == 2)
         $erreur_msg = "Veuillez remplir tous les champs.";
-    elseif ($_GET['erreur'] == 3)
-        $erreur_msg = "Trop de tentatives. Veuillez patienter 5 minutes.";
 }
 
 require __DIR__ . '/../../vues/admin/login_vue.php';
