@@ -1,9 +1,10 @@
 <?php
 
-function renseigner_admin_audit($lienbd, $id_admin, $id_produit) {
-    $sql = "UPDATE audit SET id_admin = ? WHERE id_produit = ? ORDER BY id_audit DESC LIMIT 1";
-    $stmt = mysqli_prepare($lienbd, $sql);
-    mysqli_stmt_bind_param($stmt, "ii", $id_admin, $id_produit);
+// À appeler AVANT l'ajout : le trigger lira la variable @id_admin.
+function definir_admin_audit($lienbd, $id_admin)
+{
+    $stmt = mysqli_prepare($lienbd, "SET @id_admin = ?");
+    mysqli_stmt_bind_param($stmt, "i", $id_admin);
     mysqli_stmt_execute($stmt);
 }
 
@@ -11,7 +12,8 @@ function renseigner_admin_audit($lienbd, $id_admin, $id_produit) {
 // peuvent valoir NULL — un admin ou une voiture supprimé(e) ne doit pas
 // faire disparaître la ligne d'audit (voir ON DELETE SET NULL sur les
 // deux clés étrangères de la table audit).
-function get_audit($lienbd) {
+function get_audit($lienbd)
+{
     $sql = "SELECT a.id_audit, a.nom_table, a.action, a.date_action,
                    l.login AS admin_login, v.model AS voiture_model
             FROM audit a
