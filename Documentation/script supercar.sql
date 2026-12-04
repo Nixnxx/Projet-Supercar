@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.3
+-- version 5.2.1
 -- https://www.phpmyadmin.net/
 --
--- Host: mysql-nix.alwaysdata.net
--- Generation Time: Oct 29, 2026 at 07:22 PM
--- Server version: 11.4.13-MariaDB
--- PHP Version: 8.4.27
+-- Hôte : 127.0.0.1:3306
+-- Généré le : ven. 04 déc. 2026 à 04:55
+-- Version du serveur : 9.1.0
+-- Version de PHP : 8.3.14
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -18,47 +18,51 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Database: `nix_supercar`
+-- Base de données : `supercar`
 --
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `accueil_bienvenue`
+-- Structure de la table `accueil_bienvenue`
 --
 
-CREATE TABLE `accueil_bienvenue` (
-  `id` int(11) NOT NULL,
+DROP TABLE IF EXISTS `accueil_bienvenue`;
+CREATE TABLE IF NOT EXISTS `accueil_bienvenue` (
+  `id` int NOT NULL AUTO_INCREMENT,
   `titre` varchar(255) DEFAULT NULL,
   `sous_titre` varchar(255) DEFAULT NULL,
-  `description` text DEFAULT NULL,
+  `description` text,
   `texte` varchar(100) DEFAULT NULL,
-  `lien` varchar(255) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+  `lien` varchar(255) DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
--- Dumping data for table `accueil_bienvenue`
+-- Déchargement des données de la table `accueil_bienvenue`
 --
 
 INSERT INTO `accueil_bienvenue` (`id`, `titre`, `sous_titre`, `description`, `texte`, `lien`) VALUES
-(1, 'Bienvenue chez SuperCar', 'Votre porte d\'entrée vers l\'excellence automobile à Maurice.', 'SuperCar importe et propose une sélection exclusive de voitures d\'occasion haut de gamme, contrôlées et certifiées, venues du Japon, Singapour, Afrique du Sud, États-Unis, Chine, Allemagne, France et plus encore.', 'Réserver un essai dès maintenant', 'essai.php');
+(1, 'Bienvenue chez SuperCar', 'Votre porte d\'entrée vers l\'excellence automobile à Maurice.', 'SuperCar importe et propose une sélection exclusive de voitures d\'occasion haut de gamme, contrôlées et certifiées, venues du Japon, Singapour, Afrique du Sud, États-Unis, Chine, Allemagne, France et plus encore.', 'Réserver dès maintenant', 'essai.php');
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `accueil_bienvenue_images`
+-- Structure de la table `accueil_bienvenue_images`
 --
 
-CREATE TABLE `accueil_bienvenue_images` (
-  `id` int(11) NOT NULL,
+DROP TABLE IF EXISTS `accueil_bienvenue_images`;
+CREATE TABLE IF NOT EXISTS `accueil_bienvenue_images` (
+  `id` int NOT NULL AUTO_INCREMENT,
   `image` varchar(255) DEFAULT NULL,
   `alt` varchar(255) DEFAULT NULL,
-  `ordre` int(11) DEFAULT 0,
-  `actif` tinyint(4) DEFAULT 1
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+  `ordre` int DEFAULT '0',
+  `actif` tinyint DEFAULT '1',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
--- Dumping data for table `accueil_bienvenue_images`
+-- Déchargement des données de la table `accueil_bienvenue_images`
 --
 
 INSERT INTO `accueil_bienvenue_images` (`id`, `image`, `alt`, `ordre`, `actif`) VALUES
@@ -69,22 +73,24 @@ INSERT INTO `accueil_bienvenue_images` (`id`, `image`, `alt`, `ordre`, `actif`) 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `accueil_carousel`
+-- Structure de la table `accueil_carousel`
 --
 
-CREATE TABLE `accueil_carousel` (
-  `id` int(11) NOT NULL,
+DROP TABLE IF EXISTS `accueil_carousel`;
+CREATE TABLE IF NOT EXISTS `accueil_carousel` (
+  `id` int NOT NULL AUTO_INCREMENT,
   `titre` varchar(100) DEFAULT NULL,
-  `description` text DEFAULT NULL,
+  `description` text,
   `image` varchar(255) DEFAULT NULL,
   `lien` varchar(255) DEFAULT NULL,
   `texte_lien` varchar(100) DEFAULT NULL,
-  `ordre` int(11) DEFAULT 0,
-  `actif` tinyint(4) DEFAULT 1
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+  `ordre` int DEFAULT '0',
+  `actif` tinyint DEFAULT '1',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
--- Dumping data for table `accueil_carousel`
+-- Déchargement des données de la table `accueil_carousel`
 --
 
 INSERT INTO `accueil_carousel` (`id`, `titre`, `description`, `image`, `lien`, `texte_lien`, `ordre`, `actif`) VALUES
@@ -95,18 +101,20 @@ INSERT INTO `accueil_carousel` (`id`, `titre`, `description`, `image`, `lien`, `
 -- --------------------------------------------------------
 
 --
--- Table structure for table `accueil_points`
+-- Structure de la table `accueil_points`
 --
 
-CREATE TABLE `accueil_points` (
-  `id` int(11) NOT NULL,
+DROP TABLE IF EXISTS `accueil_points`;
+CREATE TABLE IF NOT EXISTS `accueil_points` (
+  `id` int NOT NULL AUTO_INCREMENT,
   `texte` varchar(255) DEFAULT NULL,
-  `ordre` int(11) DEFAULT 0,
-  `actif` tinyint(4) DEFAULT 1
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+  `ordre` int DEFAULT '0',
+  `actif` tinyint DEFAULT '1',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
--- Dumping data for table `accueil_points`
+-- Déchargement des données de la table `accueil_points`
 --
 
 INSERT INTO `accueil_points` (`id`, `texte`, `ordre`, `actif`) VALUES
@@ -118,19 +126,21 @@ INSERT INTO `accueil_points` (`id`, `texte`, `ordre`, `actif`) VALUES
 -- --------------------------------------------------------
 
 --
--- Table structure for table `accueil_stats`
+-- Structure de la table `accueil_stats`
 --
 
-CREATE TABLE `accueil_stats` (
-  `id` int(11) NOT NULL,
+DROP TABLE IF EXISTS `accueil_stats`;
+CREATE TABLE IF NOT EXISTS `accueil_stats` (
+  `id` int NOT NULL AUTO_INCREMENT,
   `valeur` varchar(50) DEFAULT NULL,
   `label` varchar(100) DEFAULT NULL,
-  `ordre` int(11) DEFAULT 0,
-  `actif` tinyint(4) DEFAULT 1
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+  `ordre` int DEFAULT '0',
+  `actif` tinyint DEFAULT '1',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
--- Dumping data for table `accueil_stats`
+-- Déchargement des données de la table `accueil_stats`
 --
 
 INSERT INTO `accueil_stats` (`id`, `valeur`, `label`, `ordre`, `actif`) VALUES
@@ -141,188 +151,208 @@ INSERT INTO `accueil_stats` (`id`, `valeur`, `label`, `ordre`, `actif`) VALUES
 -- --------------------------------------------------------
 
 --
--- Table structure for table `audit`
+-- Structure de la table `audit`
 --
 
-CREATE TABLE `audit` (
-  `id_audit` int(11) NOT NULL,
-  `id_admin` int(11) DEFAULT NULL,
+DROP TABLE IF EXISTS `audit`;
+CREATE TABLE IF NOT EXISTS `audit` (
+  `id_audit` int NOT NULL AUTO_INCREMENT,
+  `id_admin` int DEFAULT NULL,
   `nom_table` varchar(50) NOT NULL,
   `action` varchar(50) NOT NULL,
-  `date_action` timestamp NULL DEFAULT current_timestamp(),
-  `id_produit` int(11) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+  `date_action` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `id_produit` int DEFAULT NULL,
+  PRIMARY KEY (`id_audit`),
+  KEY `audit_ibfk_2` (`id_produit`),
+  KEY `audit_ibfk_1` (`id_admin`)
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
--- Dumping data for table `audit`
+-- Déchargement des données de la table `audit`
 --
 
 INSERT INTO `audit` (`id_audit`, `id_admin`, `nom_table`, `action`, `date_action`, `id_produit`) VALUES
-(1, NULL, 'voiture', 'insertion', '2026-09-06 19:50:15', NULL),
-(2, NULL, 'voiture', 'insertion', '2026-09-06 20:00:42', NULL),
-(5, 29, 'voiture', 'insertion', '2026-10-01 05:20:57', NULL);
+(7, 3, 'voiture', 'insertion', '2026-12-03 16:56:22', 26),
+(8, 3, 'voiture', 'insertion', '2026-12-03 16:57:12', 27),
+(9, 3, 'voiture', 'insertion', '2026-12-03 16:58:03', 28),
+(10, 3, 'voiture', 'insertion', '2026-12-04 04:24:16', NULL);
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `client`
+-- Structure de la table `client`
 --
 
-CREATE TABLE `client` (
-  `id_client` int(11) NOT NULL,
+DROP TABLE IF EXISTS `client`;
+CREATE TABLE IF NOT EXISTS `client` (
+  `id_client` int NOT NULL AUTO_INCREMENT,
   `nom` varchar(50) DEFAULT NULL,
   `prenom` varchar(50) DEFAULT NULL,
   `email` varchar(100) DEFAULT NULL,
   `telephone` varchar(20) DEFAULT NULL,
   `adresse` varchar(100) DEFAULT NULL,
-  `date_inscription` date DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+  `date_inscription` date DEFAULT NULL,
+  PRIMARY KEY (`id_client`)
+) ENGINE=InnoDB AUTO_INCREMENT=35 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
--- Dumping data for table `client`
+-- Déchargement des données de la table `client`
 --
 
 INSERT INTO `client` (`id_client`, `nom`, `prenom`, `email`, `telephone`, `adresse`, `date_inscription`) VALUES
-(8, 'nax', 'rakotoarisoa', 'naxrakoto@gmail.com', '57421979', 'tana', '2026-07-24'),
-(33, 'Kausim', 'Jess', 'jess@gmail.com', '58185926', 'Vacoas la caverne No.2', '2026-10-15');
+(31, 'Rakotoarisoa', 'niela Minia', 'rakotoarisoanielaminia@gmail.com', '57456170', 'vacoas la caverne', '2026-12-03'),
+(32, 'kausim', 'jessica', 'jessicakausim70@gmail.com', '58185926', 'vacoas la caverne', '2026-12-03'),
+(33, 'rakotoarisoa', 'nix', 'client@gmail.com', '51258452', 'Ebène Cybercity', '2026-12-03'),
+(34, 'rakotoarisoa', 'nax', 'naxrakotoarisoa@gmail.com', '51258452', 'Ebène Cybercity', '2026-12-03');
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `contact`
+-- Structure de la table `contact`
 --
 
-CREATE TABLE `contact` (
-  `id_contact` int(11) NOT NULL,
+DROP TABLE IF EXISTS `contact`;
+CREATE TABLE IF NOT EXISTS `contact` (
+  `id_contact` int NOT NULL AUTO_INCREMENT,
   `nom` varchar(50) DEFAULT NULL,
   `email` varchar(100) DEFAULT NULL,
   `message` varchar(800) DEFAULT NULL,
   `numero` varchar(20) DEFAULT NULL,
-  `id_client` int(11) DEFAULT NULL,
-  `lu` tinyint(4) DEFAULT 0,
-  `created_at` datetime DEFAULT current_timestamp()
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+  `id_client` int DEFAULT NULL,
+  `lu` tinyint DEFAULT '0',
+  `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id_contact`),
+  KEY `id_client` (`id_client`)
+) ENGINE=InnoDB AUTO_INCREMENT=20 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
--- Dumping data for table `contact`
+-- Déchargement des données de la table `contact`
 --
 
 INSERT INTO `contact` (`id_contact`, `nom`, `email`, `message`, `numero`, `id_client`, `lu`, `created_at`) VALUES
-(7, 'nax', 'naxrakoto@gmail.com', 'ceci est un test du 24 juillet', '57421979', 8, 0, '2026-07-24 12:37:22');
+(18, 'kausim', 'jessicakausim70@gmail.com', 'bonjour ,je voudrais avoir plus d\'information concernant votre concessionnaire', '58185926', 32, 0, '2026-12-03 21:16:51'),
+(19, 'ANTHONY BOURBON', 'anthonybourbon@gmail.com', 'bonjour ,j\'aimerais collaborer avec vous', '54842354', NULL, 0, '2026-12-03 21:20:32');
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `contact_config`
+-- Structure de la table `contact_config`
 --
 
-CREATE TABLE `contact_config` (
-  `id_config` int(11) NOT NULL,
+DROP TABLE IF EXISTS `contact_config`;
+CREATE TABLE IF NOT EXISTS `contact_config` (
+  `id_config` int NOT NULL AUTO_INCREMENT,
   `adresse` varchar(100) DEFAULT NULL,
   `email` varchar(100) DEFAULT NULL,
   `telephone` varchar(20) DEFAULT NULL,
-  `map_embed` text DEFAULT NULL,
+  `map_embed` text,
   `personne_nom` varchar(100) DEFAULT 'Nix',
   `personne_email` varchar(100) DEFAULT 'nix@supercar.com',
-  `personne_telephone` varchar(20) DEFAULT '+230 5745 6170'
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+  `personne_telephone` varchar(20) DEFAULT '+230 57456170',
+  PRIMARY KEY (`id_config`)
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
--- Dumping data for table `contact_config`
+-- Déchargement des données de la table `contact_config`
 --
 
 INSERT INTO `contact_config` (`id_config`, `adresse`, `email`, `telephone`, `map_embed`, `personne_nom`, `personne_email`, `personne_telephone`) VALUES
-(1, 'Ebène Cybercity', 'nix@supercar.com', '+230 57456170', 'https://maps.google.com/maps?q=-20.246435,57.489352&z=15&output=embed', 'Nix', 'nix@supercar.com', '+230 5745 6170');
+(1, 'Ebène Cybercity', 'nix@supercar.com', '+230 57456170', 'https://maps.google.com/maps?q=-20.246435,57.489352&z=15&output=embed', 'Nix', 'nix@supercar.com', '+230 57456170');
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `demandeessai`
+-- Structure de la table `demandeessai`
 --
 
-CREATE TABLE `demandeessai` (
-  `id_demande` int(11) NOT NULL,
+DROP TABLE IF EXISTS `demandeessai`;
+CREATE TABLE IF NOT EXISTS `demandeessai` (
+  `id_demande` int NOT NULL AUTO_INCREMENT,
   `date_demande` date DEFAULT NULL,
   `date_essai_proposee` date DEFAULT NULL,
   `heure_souhaitee` time DEFAULT NULL,
-  `statut` enum('en_attente','valide','refuse','annule') NOT NULL DEFAULT 'en_attente',
+  `statut` enum('en_attente','confirme','refuse','termine') NOT NULL DEFAULT 'en_attente',
   `commentaire` varchar(200) DEFAULT NULL,
-  `id_client` int(11) DEFAULT NULL,
-  `id_voiture` int(11) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+  `id_client` int DEFAULT NULL,
+  `id_voiture` int DEFAULT NULL,
+  PRIMARY KEY (`id_demande`),
+  KEY `id_client` (`id_client`),
+  KEY `id_voiture` (`id_voiture`)
+) ENGINE=InnoDB AUTO_INCREMENT=30 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
--- Dumping data for table `demandeessai`
+-- Déchargement des données de la table `demandeessai`
 --
 
 INSERT INTO `demandeessai` (`id_demande`, `date_demande`, `date_essai_proposee`, `heure_souhaitee`, `statut`, `commentaire`, `id_client`, `id_voiture`) VALUES
-(21, '2026-10-15', '2026-10-22', '15:00:00', 'en_attente', 'Demande via site', 8, 1);
+(25, '2026-12-03', '2026-12-31', '09:00:00', 'en_attente', 'Demande via site', 31, 1),
+(26, '2026-12-03', '2027-01-07', '14:00:00', 'en_attente', 'Demande via site', 33, 7),
+(27, '2026-12-03', '2027-01-08', '16:00:00', 'en_attente', 'Demande via site', 34, 13),
+(28, '2026-12-03', '2026-12-23', '14:00:00', 'en_attente', 'Demande via site', 32, 3),
+(29, '2026-12-03', '2026-12-22', '15:00:00', 'en_attente', 'Demande via site', 32, 5);
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `demande_service`
+-- Structure de la table `demande_service`
 --
 
-CREATE TABLE `demande_service` (
-  `id_demande` int(11) NOT NULL,
-  `id_client` int(11) NOT NULL,
-  `id_service` int(11) NOT NULL,
-  `date_demande` date NOT NULL DEFAULT curdate(),
+DROP TABLE IF EXISTS `demande_service`;
+CREATE TABLE IF NOT EXISTS `demande_service` (
+  `id_demande` int NOT NULL AUTO_INCREMENT,
+  `id_client` int NOT NULL,
+  `id_service` int NOT NULL,
+  `date_demande` date NOT NULL DEFAULT (curdate()),
   `date_souhaite` date DEFAULT NULL,
-  `status` enum('en attente','confirme','refuse') DEFAULT 'en attente'
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-
---
--- Dumping data for table `demande_service`
---
-
-INSERT INTO `demande_service` (`id_demande`, `id_client`, `id_service`, `date_demande`, `date_souhaite`, `status`) VALUES
-(7, 8, 2, '2026-09-12', '2026-09-17', ''),
-(8, 8, 3, '2026-09-12', '2026-09-28', ''),
-(9, 8, 4, '2026-09-12', '2026-09-17', ''),
-(10, 8, 1, '2026-09-12', '2026-09-29', ''),
-(11, 8, 2, '2026-09-12', '2026-09-29', 'en attente');
+  `status` enum('en attente','confirme','refuse') DEFAULT 'en attente',
+  PRIMARY KEY (`id_demande`),
+  KEY `fk_demande_service_client` (`id_client`),
+  KEY `fk_demande_service_service` (`id_service`)
+) ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `login`
+-- Structure de la table `login`
 --
 
-CREATE TABLE `login` (
-  `id_login` int(11) NOT NULL,
+DROP TABLE IF EXISTS `login`;
+CREATE TABLE IF NOT EXISTS `login` (
+  `id_login` int NOT NULL AUTO_INCREMENT,
   `login` varchar(100) DEFAULT NULL,
   `mot_de_passe` varchar(255) DEFAULT NULL,
   `niveau` varchar(50) DEFAULT NULL,
-  `id_client` int(11) DEFAULT NULL,
-  `tentatives_echouees` int(11) NOT NULL DEFAULT 0,
-  `derniere_tentative` datetime DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+  `id_client` int DEFAULT NULL,
+  PRIMARY KEY (`id_login`),
+  KEY `id_client` (`id_client`)
+) ENGINE=InnoDB AUTO_INCREMENT=40 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
--- Dumping data for table `login`
+-- Déchargement des données de la table `login`
 --
 
-INSERT INTO `login` (`id_login`, `login`, `mot_de_passe`, `niveau`, `id_client`, `tentatives_echouees`, `derniere_tentative`) VALUES
-(3, 'admin@gmail.com', '$2y$10$qB5MPJhAk8qgq8aJFqPHhOlTcuEzbbxhpEecpZxd.NZAkm1hWOs.u', 'admin', NULL, 0, '2026-09-10 11:11:11'),
-(7, 'naxrakoto@gmail.com', '$2y$10$78ZNUNH/hJsrWUoWrpc4K.jG0pjxQ77U9oNoVGug97K9MEKN4Ffn.', 'client', 8, 0, NULL),
-(29, 'nix@gmail.com', '$2y$10$QPKLpqg0twDPF.cdsiR.A.FQiqCegShOQsfGEFeLjiJrvZ1ryYFkC', 'admin', NULL, 1, '2026-10-16 14:31:33'),
-(38, 'jess@gmail.com', '$2y$12$AMlpAagYVEuFKhtkyPGtmePRllX0I0pYv5xkTd26unn2X23IrybXG', 'client', 33, 0, NULL);
+INSERT INTO `login` (`id_login`, `login`, `mot_de_passe`, `niveau`, `id_client`) VALUES
+(3, 'admin@gmail.com', '$2y$10$qB5MPJhAk8qgq8aJFqPHhOlTcuEzbbxhpEecpZxd.NZAkm1hWOs.u', 'admin', NULL),
+(36, 'rakotoarisoanielaminia@gmail.com', '$2y$10$3lQP.mQf/sX.XfIgXp6ZV.szoHHj8Jvtf2lZT20pCpq13VGVrFWoO', 'client', 31),
+(37, 'jessicakausim70@gmail.com', '$2y$10$WGRxB74MJ0tQwhQgtfUTl.wYRCEyrPpLRN0L.6zzvg.7izQ.fgUkO', 'client', 32),
+(38, 'client@gmail.com', '$2y$10$xyDTkUBy6etgOWNesBIVKu2naBFKjUU6Zsuxx.ZRFIJ1bGCc.LOe6', 'client', 33),
+(39, 'naxrakotoarisoa@gmail.com', '$2y$10$6jL1dfR0uiHSsACBqbN2nOXsdXnNL7H6s0CmZMiN.69E/LQbjeWh2', 'client', 34);
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `marque`
+-- Structure de la table `marque`
 --
 
-CREATE TABLE `marque` (
-  `id_marque` int(11) NOT NULL,
-  `nom` varchar(50) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+DROP TABLE IF EXISTS `marque`;
+CREATE TABLE IF NOT EXISTS `marque` (
+  `id_marque` int NOT NULL AUTO_INCREMENT,
+  `nom` varchar(50) DEFAULT NULL,
+  PRIMARY KEY (`id_marque`)
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
--- Dumping data for table `marque`
+-- Déchargement des données de la table `marque`
 --
 
 INSERT INTO `marque` (`id_marque`, `nom`) VALUES
@@ -333,32 +363,37 @@ INSERT INTO `marque` (`id_marque`, `nom`) VALUES
 -- --------------------------------------------------------
 
 --
--- Table structure for table `proposer`
+-- Structure de la table `proposer`
 --
 
-CREATE TABLE `proposer` (
-  `id_voiture` int(11) NOT NULL,
-  `id_service` int(11) NOT NULL
+DROP TABLE IF EXISTS `proposer`;
+CREATE TABLE IF NOT EXISTS `proposer` (
+  `id_voiture` int NOT NULL,
+  `id_service` int NOT NULL,
+  PRIMARY KEY (`id_voiture`,`id_service`),
+  KEY `id_service` (`id_service`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `service`
+-- Structure de la table `service`
 --
 
-CREATE TABLE `service` (
-  `id_service` int(11) NOT NULL,
+DROP TABLE IF EXISTS `service`;
+CREATE TABLE IF NOT EXISTS `service` (
+  `id_service` int NOT NULL AUTO_INCREMENT,
   `nom` varchar(50) DEFAULT NULL,
   `description` varchar(300) DEFAULT NULL,
   `image` varchar(255) DEFAULT NULL,
   `icone` varchar(50) DEFAULT NULL,
   `tag` varchar(100) DEFAULT NULL,
-  `numero` int(11) DEFAULT 0
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+  `numero` int DEFAULT '0',
+  PRIMARY KEY (`id_service`)
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
--- Dumping data for table `service`
+-- Déchargement des données de la table `service`
 --
 
 INSERT INTO `service` (`id_service`, `nom`, `description`, `image`, `icone`, `tag`, `numero`) VALUES
@@ -370,26 +405,29 @@ INSERT INTO `service` (`id_service`, `nom`, `description`, `image`, `icone`, `ta
 -- --------------------------------------------------------
 
 --
--- Table structure for table `voiture`
+-- Structure de la table `voiture`
 --
 
-CREATE TABLE `voiture` (
-  `id_voiture` int(11) NOT NULL,
+DROP TABLE IF EXISTS `voiture`;
+CREATE TABLE IF NOT EXISTS `voiture` (
+  `id_voiture` int NOT NULL AUTO_INCREMENT,
   `model` varchar(50) DEFAULT NULL,
   `annee` date DEFAULT NULL,
-  `prix` bigint(20) DEFAULT NULL,
+  `prix` bigint DEFAULT NULL,
   `specs` varchar(300) DEFAULT NULL,
   `type_carburant` varchar(50) DEFAULT NULL,
-  `km` int(11) DEFAULT NULL,
+  `km` int DEFAULT NULL,
   `image` varchar(255) DEFAULT NULL,
-  `stock_total` int(11) DEFAULT 1,
-  `disponible` tinyint(1) NOT NULL DEFAULT 1,
-  `id_marque` int(11) DEFAULT NULL,
-  `transmission` varchar(20) NOT NULL DEFAULT 'Automatique'
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+  `stock_total` int DEFAULT '1',
+  `disponible` tinyint(1) NOT NULL DEFAULT '1',
+  `id_marque` int DEFAULT NULL,
+  `transmission` varchar(20) NOT NULL DEFAULT 'Automatique',
+  PRIMARY KEY (`id_voiture`),
+  KEY `id_marque` (`id_marque`)
+) ENGINE=InnoDB AUTO_INCREMENT=30 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
--- Dumping data for table `voiture`
+-- Déchargement des données de la table `voiture`
 --
 
 INSERT INTO `voiture` (`id_voiture`, `model`, `annee`, `prix`, `specs`, `type_carburant`, `km`, `image`, `stock_total`, `disponible`, `id_marque`, `transmission`) VALUES
@@ -407,15 +445,19 @@ INSERT INTO `voiture` (`id_voiture`, `model`, `annee`, `prix`, `specs`, `type_ca
 (12, 'Mercedes CLE200', '2024-03-12', 4000000, 'Coupé', 'Essence', 180004, 'Images-Index/mercedescle.webp', 1, 1, 3, 'Automatique'),
 (13, 'Mercedes EQC', '2021-04-15', 3200000, 'Électrique', 'Électrique', 70000, 'Images-Index/mercedeseqc.webp', 1, 1, 3, 'Automatique'),
 (14, 'Mercedes S450 AMG', '2022-06-03', 6200000, 'Luxe', 'Hybrid', 15000, 'Images-Index/mercedessclass.webp', 1, 1, 3, 'Automatique'),
-(15, 'CLA 45s AMG', '2026-05-16', 4800000, 'Sport', 'Essence', 1, 'Images-Index/cla45.webp', 1, 1, 3, 'Automatique');
+(15, 'CLA 45s AMG', '2026-05-16', 4800000, 'Sport', 'Essence', 1, 'Images-Index/cla45.webp', 1, 1, 3, 'Automatique'),
+(26, 'E30', '2005-01-03', 500000, 'voiture emblématique', 'Essence', 100000, 'Images-Index/6b119f3662123.jpg', 1, 1, 2, 'Manuelle'),
+(27, 'Audi A4', '2014-06-03', 250000, 'Voiture performante', 'Essence', 55000, 'Images-Index/6b119f686393c.jpg', 1, 1, 1, 'Manuelle'),
+(28, 'Mercedes A180', '0000-00-00', 325000, 'voiture économique et élégante', 'Essence', 65000, 'Images-Index/6b119f9be9c9f.jpg', 1, 1, 3, 'Manuelle');
 
 --
--- Triggers `voiture`
+-- Déclencheurs `voiture`
 --
+DROP TRIGGER IF EXISTS `insert_voiture`;
 DELIMITER $$
 CREATE TRIGGER `insert_voiture` AFTER INSERT ON `voiture` FOR EACH ROW BEGIN
-    INSERT INTO audit (nom_table, action, date_action, id_produit)
-    VALUES ('voiture', 'insertion', NOW(), NEW.id_voiture);
+    INSERT INTO audit (nom_table, action, date_action, id_produit, id_admin)
+    VALUES ('voiture', 'insertion', NOW(), NEW.id_voiture, @id_admin);
 END
 $$
 DELIMITER ;
@@ -423,18 +465,21 @@ DELIMITER ;
 -- --------------------------------------------------------
 
 --
--- Table structure for table `voiture_images`
+-- Structure de la table `voiture_images`
 --
 
-CREATE TABLE `voiture_images` (
-  `id` int(11) NOT NULL,
-  `id_voiture` int(11) DEFAULT NULL,
+DROP TABLE IF EXISTS `voiture_images`;
+CREATE TABLE IF NOT EXISTS `voiture_images` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `id_voiture` int DEFAULT NULL,
   `image` varchar(255) DEFAULT NULL,
-  `ordre` int(11) DEFAULT 0
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+  `ordre` int DEFAULT '0',
+  PRIMARY KEY (`id`),
+  KEY `id_voiture` (`id_voiture`)
+) ENGINE=InnoDB AUTO_INCREMENT=73 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
--- Dumping data for table `voiture_images`
+-- Déchargement des données de la table `voiture_images`
 --
 
 INSERT INTO `voiture_images` (`id`, `id_voiture`, `image`, `ordre`) VALUES
@@ -466,277 +511,63 @@ INSERT INTO `voiture_images` (`id`, `id_voiture`, `image`, `ordre`) VALUES
 (63, 8, 'Images-Index/6aab733acda19.jpg', 1),
 (64, 8, 'Images-Index/6aab7341e616c.jpg', 2),
 (65, 10, 'Images-Index/6aab738f59358.jpg', 1),
-(66, 10, 'Images-Index/6aab739cb2357.jpg', 2);
+(66, 10, 'Images-Index/6aab739cb2357.jpg', 2),
+(70, 26, 'Images-Index/6b119f3662123.jpg', 0),
+(71, 27, 'Images-Index/6b119f686393c.jpg', 0),
+(72, 28, 'Images-Index/6b119f9be9c9f.jpg', 0);
 
 --
--- Indexes for dumped tables
---
-
---
--- Indexes for table `accueil_bienvenue`
---
-ALTER TABLE `accueil_bienvenue`
-  ADD PRIMARY KEY (`id`);
-
---
--- Indexes for table `accueil_bienvenue_images`
---
-ALTER TABLE `accueil_bienvenue_images`
-  ADD PRIMARY KEY (`id`);
-
---
--- Indexes for table `accueil_carousel`
---
-ALTER TABLE `accueil_carousel`
-  ADD PRIMARY KEY (`id`);
-
---
--- Indexes for table `accueil_points`
---
-ALTER TABLE `accueil_points`
-  ADD PRIMARY KEY (`id`);
-
---
--- Indexes for table `accueil_stats`
---
-ALTER TABLE `accueil_stats`
-  ADD PRIMARY KEY (`id`);
-
---
--- Indexes for table `audit`
---
-ALTER TABLE `audit`
-  ADD PRIMARY KEY (`id_audit`),
-  ADD KEY `audit_ibfk_2` (`id_produit`),
-  ADD KEY `audit_ibfk_1` (`id_admin`);
-
---
--- Indexes for table `client`
---
-ALTER TABLE `client`
-  ADD PRIMARY KEY (`id_client`);
-
---
--- Indexes for table `contact`
---
-ALTER TABLE `contact`
-  ADD PRIMARY KEY (`id_contact`),
-  ADD KEY `id_client` (`id_client`);
-
---
--- Indexes for table `contact_config`
---
-ALTER TABLE `contact_config`
-  ADD PRIMARY KEY (`id_config`);
-
---
--- Indexes for table `demandeessai`
---
-ALTER TABLE `demandeessai`
-  ADD PRIMARY KEY (`id_demande`),
-  ADD KEY `id_client` (`id_client`),
-  ADD KEY `id_voiture` (`id_voiture`);
-
---
--- Indexes for table `demande_service`
---
-ALTER TABLE `demande_service`
-  ADD PRIMARY KEY (`id_demande`),
-  ADD KEY `fk_demande_service_client` (`id_client`),
-  ADD KEY `fk_demande_service_service` (`id_service`);
-
---
--- Indexes for table `login`
---
-ALTER TABLE `login`
-  ADD PRIMARY KEY (`id_login`),
-  ADD KEY `id_client` (`id_client`);
-
---
--- Indexes for table `marque`
---
-ALTER TABLE `marque`
-  ADD PRIMARY KEY (`id_marque`);
-
---
--- Indexes for table `proposer`
---
-ALTER TABLE `proposer`
-  ADD PRIMARY KEY (`id_voiture`,`id_service`),
-  ADD KEY `id_service` (`id_service`);
-
---
--- Indexes for table `service`
---
-ALTER TABLE `service`
-  ADD PRIMARY KEY (`id_service`);
-
---
--- Indexes for table `voiture`
---
-ALTER TABLE `voiture`
-  ADD PRIMARY KEY (`id_voiture`),
-  ADD KEY `id_marque` (`id_marque`);
-
---
--- Indexes for table `voiture_images`
---
-ALTER TABLE `voiture_images`
-  ADD PRIMARY KEY (`id`),
-  ADD KEY `id_voiture` (`id_voiture`);
-
---
--- AUTO_INCREMENT for dumped tables
+-- Contraintes pour les tables déchargées
 --
 
 --
--- AUTO_INCREMENT for table `accueil_bienvenue`
---
-ALTER TABLE `accueil_bienvenue`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
-
---
--- AUTO_INCREMENT for table `accueil_bienvenue_images`
---
-ALTER TABLE `accueil_bienvenue_images`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
-
---
--- AUTO_INCREMENT for table `accueil_carousel`
---
-ALTER TABLE `accueil_carousel`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
-
---
--- AUTO_INCREMENT for table `accueil_points`
---
-ALTER TABLE `accueil_points`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
-
---
--- AUTO_INCREMENT for table `accueil_stats`
---
-ALTER TABLE `accueil_stats`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
-
---
--- AUTO_INCREMENT for table `audit`
---
-ALTER TABLE `audit`
-  MODIFY `id_audit` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
-
---
--- AUTO_INCREMENT for table `client`
---
-ALTER TABLE `client`
-  MODIFY `id_client` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=34;
-
---
--- AUTO_INCREMENT for table `contact`
---
-ALTER TABLE `contact`
-  MODIFY `id_contact` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=17;
-
---
--- AUTO_INCREMENT for table `contact_config`
---
-ALTER TABLE `contact_config`
-  MODIFY `id_config` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
-
---
--- AUTO_INCREMENT for table `demandeessai`
---
-ALTER TABLE `demandeessai`
-  MODIFY `id_demande` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=22;
-
---
--- AUTO_INCREMENT for table `demande_service`
---
-ALTER TABLE `demande_service`
-  MODIFY `id_demande` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
-
---
--- AUTO_INCREMENT for table `login`
---
-ALTER TABLE `login`
-  MODIFY `id_login` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=39;
-
---
--- AUTO_INCREMENT for table `marque`
---
-ALTER TABLE `marque`
-  MODIFY `id_marque` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
-
---
--- AUTO_INCREMENT for table `service`
---
-ALTER TABLE `service`
-  MODIFY `id_service` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
-
---
--- AUTO_INCREMENT for table `voiture`
---
-ALTER TABLE `voiture`
-  MODIFY `id_voiture` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=25;
-
---
--- AUTO_INCREMENT for table `voiture_images`
---
-ALTER TABLE `voiture_images`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=71;
-
---
--- Constraints for dumped tables
---
-
---
--- Constraints for table `audit`
+-- Contraintes pour la table `audit`
 --
 ALTER TABLE `audit`
   ADD CONSTRAINT `audit_ibfk_1` FOREIGN KEY (`id_admin`) REFERENCES `login` (`id_login`) ON DELETE SET NULL,
   ADD CONSTRAINT `audit_ibfk_2` FOREIGN KEY (`id_produit`) REFERENCES `voiture` (`id_voiture`) ON DELETE SET NULL;
 
 --
--- Constraints for table `contact`
+-- Contraintes pour la table `contact`
 --
 ALTER TABLE `contact`
   ADD CONSTRAINT `contact_ibfk_1` FOREIGN KEY (`id_client`) REFERENCES `client` (`id_client`);
 
 --
--- Constraints for table `demandeessai`
+-- Contraintes pour la table `demandeessai`
 --
 ALTER TABLE `demandeessai`
   ADD CONSTRAINT `demandeessai_ibfk_1` FOREIGN KEY (`id_client`) REFERENCES `client` (`id_client`),
   ADD CONSTRAINT `demandeessai_ibfk_2` FOREIGN KEY (`id_voiture`) REFERENCES `voiture` (`id_voiture`);
 
 --
--- Constraints for table `demande_service`
+-- Contraintes pour la table `demande_service`
 --
 ALTER TABLE `demande_service`
   ADD CONSTRAINT `fk_demande_service_client` FOREIGN KEY (`id_client`) REFERENCES `client` (`id_client`),
   ADD CONSTRAINT `fk_demande_service_service` FOREIGN KEY (`id_service`) REFERENCES `service` (`id_service`);
 
 --
--- Constraints for table `login`
+-- Contraintes pour la table `login`
 --
 ALTER TABLE `login`
   ADD CONSTRAINT `login_ibfk_1` FOREIGN KEY (`id_client`) REFERENCES `client` (`id_client`);
 
 --
--- Constraints for table `proposer`
+-- Contraintes pour la table `proposer`
 --
 ALTER TABLE `proposer`
   ADD CONSTRAINT `proposer_ibfk_1` FOREIGN KEY (`id_voiture`) REFERENCES `voiture` (`id_voiture`),
   ADD CONSTRAINT `proposer_ibfk_2` FOREIGN KEY (`id_service`) REFERENCES `service` (`id_service`);
 
 --
--- Constraints for table `voiture`
+-- Contraintes pour la table `voiture`
 --
 ALTER TABLE `voiture`
   ADD CONSTRAINT `voiture_ibfk_1` FOREIGN KEY (`id_marque`) REFERENCES `marque` (`id_marque`);
 
 --
--- Constraints for table `voiture_images`
+-- Contraintes pour la table `voiture_images`
 --
 ALTER TABLE `voiture_images`
   ADD CONSTRAINT `voiture_images_ibfk_1` FOREIGN KEY (`id_voiture`) REFERENCES `voiture` (`id_voiture`);
